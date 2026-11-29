@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Homework | Student Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>🌷</span>
+            <div>
+                <h2>My Homework</h2>
+                <small>Student Planner</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                🏠 <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="homework">
+                📝 <span>การบ้านของฉัน</span>
+            </button>
+
+            <button class="nav-item" data-page="calendar">
+                📅 <span>ปฏิทิน</span>
+            </button>
+
+            <button class="nav-item" data-page="subjects">
+                📚 <span>รายวิชา</span>
+            </button>
+
+            <button class="nav-item" data-page="todo">
+                ✅ <span>To-do List</span>
+            </button>
+
+            <button class="nav-item" data-page="notes">
+                📖 <span>Notes</span>
+            </button>
+
+            <button class="nav-item" data-page="timetable">
+                🕒 <span>ตารางเรียน</span>
+            </button>
+
+            <button class="nav-item" data-page="exams">
+                📝 <span>ตารางสอบ</span>
+            </button>
+
+            <button class="nav-item" data-page="statistics">
+                📊 <span>Statistics</span>
+            </button>
+
+            <button class="nav-item" data-page="focus">
+                ⏱️ <span>Focus Timer</span>
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                ⚙️ <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="mascot">🐻</div>
+            <h3>You can do it!</h3>
+            <p>ค่อย ๆ ทำไปทีละอย่างนะ ✨</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard 🏠</h1>
+                <p id="currentDate">ยินดีต้อนรับสู่ My Homework</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-button" id="themeButton">🎨</button>
+                <button class="icon-button" id="notificationButton">🔔</button>
+                <div class="avatar">🐻</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-card">
+
+                <div>
+                    <h2>สวัสดี! วันนี้เป็นวันที่ดีนะ 🌷</h2>
+                    <p>มาเริ่มจัดการการบ้านให้เรียบร้อยกันเถอะ</p>
+                </div>
+
+                <div class="welcome-mascot">🧸</div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card pink">
+                    <span>📝</span>
+                    <p>การบ้านทั้งหมด</p>
+                    <h2 id="totalHomework">0</h2>
+                </div>
+
+                <div class="stat-card purple">
+                    <span>⏳</span>
+                    <p>ยังไม่เสร็จ</p>
+                    <h2 id="pendingHomework">0</h2>
+                </div>
+
+                <div class="stat-card green">
+                    <span>✅</span>
+                    <p>เสร็จแล้ว</p>
+                    <h2 id="completedHomework">0</h2>
+                </div>
+
+                <div class="stat-card orange">
+                    <span>🔥</span>
+                    <p>ใกล้ถึงกำหนด</p>
+                    <h2 id="urgentHomework">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <div class="panel homework-panel">
+
+                    <div class="panel-header">
+                        <h2>📌 การบ้านล่าสุด</h2>
+                        <button class="text-button" data-goto="homework">ดูทั้งหมด →</button>
+                    </div>
+
+                    <div id="dashboardHomework">
+                        <p class="empty-message">ยังไม่มีการบ้าน ลองเพิ่มงานแรกของคุณดูสิ 🌷</p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>🐻 กำลังใจวันนี้</h2>
+                    </div>
+
+                    <div class="motivation">
+                        <div class="motivation-mascot">🌻</div>
+                        <h3>ทำได้แน่นอน!</h3>
+                        <p>ความสำเร็จเริ่มต้นจากการลงมือทำทีละเล็กทีละน้อย</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOMEWORK -->
+        <section class="page" id="homework">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>📝 จัดการการบ้าน</h2>
+                </div>
+
+                <form id="homeworkForm" class="homework-form">
+
+                    <input type="text" id="homeworkTitle" placeholder="ชื่อการบ้าน..." required>
+
+                    <select id="homeworkSubject" required>
+                        <option value="">เลือกวิชา</option>
+                    </select>
+
+                    <input type="date" id="homeworkDeadline" required>
+
+                    <select id="homeworkPriority">
+                        <option value="ปกติ">ความสำคัญปกติ</option>
+                        <option value="สูง">ความสำคัญสูง</option>
+                        <option value="เร่งด่วน">เร่งด่วน</option>
+                    </select>
+
+                    <button type="submit" class="primary-button">+ เพิ่มการบ้าน</button>
+
+                </form>
+
+                <div id="homeworkList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR -->
+        <section class="page" id="calendar">
+            <div class="panel">
+                <h2>📅 ปฏิทินการบ้าน</h2>
+                <p class="coming-soon">เตรียมพบกับระบบปฏิทินรายเดือนในขั้นตอนถัดไป</p>
+            </div>
+        </section>
+
+
+        <!-- SUBJECTS -->
+        <section class="page" id="subjects">
+            <div class="panel">
+                <h2>📚 รายวิชาของฉัน</h2>
+                <div id="subjectList" class="subject-grid"></div>
+            </div>
+        </section>
+
+
+        <!-- TODO -->
+        <section class="page" id="todo">
+            <div class="panel">
+                <h2>✅ To-do List</h2>
+
+                <form id="todoForm" class="simple-form">
+                    <input type="text" id="todoInput" placeholder="สิ่งที่ต้องทำ..." required>
+                    <button class="primary-button">เพิ่มรายการ</button>
+                </form>
+
+                <div id="todoList"></div>
+            </div>
+        </section>
+
+
+        <!-- NOTES -->
+        <section class="page" id="notes">
+            <div class="panel">
+                <h2>📖 สมุดบันทึก</h2>
+
+                <textarea id="noteInput" placeholder="เขียนบันทึกของคุณที่นี่..."></textarea>
+
+                <button id="saveNote" class="primary-button">บันทึกโน้ต</button>
+
+                <p id="noteStatus"></p>
+            </div>
+        </section>
+
+
+        <!-- TIMETABLE -->
+        <section class="page" id="timetable">
+            <div class="panel">
+                <h2>🕒 ตารางเรียน</h2>
+                <p class="coming-soon">เราจะเพิ่มระบบตารางเรียนรายสัปดาห์ในขั้นตอนต่อไป</p>
+            </div>
+        </section>
+
+
+        <!-- EXAMS -->
+        <section class="page" id="exams">
+            <div class="panel">
+                <h2>📝 ตารางสอบ</h2>
+                <p class="coming-soon">พื้นที่สำหรับจัดการตารางสอบของคุณ</p>
+            </div>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="page" id="statistics">
+            <div class="panel">
+                <h2>📊 สถิติการเรียน</h2>
+                <div id="statisticsContent"></div>
+            </div>
+        </section>
+
+
+        <!-- FOCUS -->
+        <section class="page" id="focus">
+            <div class="panel focus-panel">
+                <h2>⏱️ Focus Timer</h2>
+                <div id="timerDisplay">25:00</div>
+                <button id="startTimer" class="primary-button">เริ่มจับเวลา</button>
+                <button id="resetTimer" class="secondary-button">เริ่มใหม่</button>
+            </div>
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+            <div class="panel">
+                <h2>⚙️ ตั้งค่า</h2>
+                <p>ปรับแต่ง My Homework ในแบบของคุณ</p>
+
+                <button id="clearData" class="danger-button">
+                    ล้างข้อมูลทั้งหมด
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
